@@ -1,59 +1,141 @@
-# EmployeeManagementApp
+# Employee Management App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+An Angular-based Employee Management Application with employee login and management functionality, integrated with an external REST API.
 
-## Development server
+## 🚀 Live Deployment
 
-To start a local development server, run:
+**[View Employee Management App](https://remyathisayaa17.github.io/employee-management-app/)**
+
+## ✨ Features
+
+- Employee login with API integration
+- Employee management functionality
+- CRUD operations
+- Search, sorting and pagination
+- Responsive user interface
+- Form validation
+- Automated unit testing
+
+## 🛠️ Tech Stack
+
+- **Frontend:** Angular 22.3.0
+- **Language:** TypeScript
+- **Styling:** CSS
+- **API Integration:** REST API
+- **Testing:** Vitest
+- **CI/CD:** GitHub Actions
+- **Deployment:** GitHub Pages
+
+## 🧪 Testing
+
+Unit tests are implemented using Angular's testing utilities and Vitest.
+
+To execute the unit tests locally:
+
+```bash
+npm test
+```
+
+The project includes tests for:
+- Application component
+- Login component
+- Employee service and HTTP requests
+- Employee list component
+
+## ⚙️ CI/CD Pipeline
+
+This project uses **GitHub Actions** to automate Continuous Integration and Continuous Deployment.
+
+Whenever code is pushed to the `main` branch:
+
+1. Install project dependencies using `npm ci`.
+2. Execute automated unit tests.
+3. Build the Angular application.
+4. Upload the production build artifact.
+5. Deploy the application to GitHub Pages.
+
+Pull requests also trigger the CI checks, ensuring tests and builds pass before merging.
+
+## 🌐 GitHub Pages Deployment
+
+The application is deployed using GitHub Pages through GitHub Actions.
+
+**Deployment URL:**  
+https://remyathisayaa17.github.io/employee-management-app/
+
+## 💻 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Angular CLI
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/RemyAthisayaa17/employee-management-app.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd employee-management-app
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Development Server
+
+Start the local development server:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open your browser and navigate to:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The application automatically reloads whenever you modify the source files.
+
+### Building
+
+To build the project:
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+The production build artifacts are generated in the `dist/` directory.
 
-To build the project run:
+### Running Unit Tests
 
 ```bash
-ng build
+npm test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+To run tests once without watch mode:
 
 ```bash
-ng test
+npm test -- --watch=false
 ```
 
-## Running end-to-end tests
+## 📚 Additional Resources
 
-For end-to-end (e2e) testing, run:
+- [Angular Documentation](https://angular.dev/)
+- [Vitest Documentation](https://vitest.dev/)
+- [GitHub Actions Documentation](https://docs.github.com/en/actions)
+- [GitHub Pages Documentation](https://docs.github.com/en/pages)
 
-```bash
-ng e2e
-```
+---
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Built with Angular | Tested with Vitest | Automated with GitHub Actions | Deployed on GitHub Pages**
