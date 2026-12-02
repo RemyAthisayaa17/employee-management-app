@@ -1,13 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { EmployeeList } from './components/employee-list/employee-list';
+import { Notification } from './shared/notification/notification';
 
 @Component({
-  imports: [EmployeeList],
   selector: 'app-root',
-  styleUrl: './app.css',
+  standalone: true,
+  imports: [RouterOutlet, Notification],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('employee-management-app');
-}
+export class App {}

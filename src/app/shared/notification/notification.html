@@ -1,0 +1,25 @@
+
+@if (notification; as notice) {
+  <div
+    class="notification"
+    [class.success]="notice.type === 'success'"
+    [class.error]="notice.type === 'error'"
+    [class.warning]="notice.type === 'warning'"
+    [class.info]="notice.type === 'info'"
+    role="alert"
+    aria-live="polite">
+
+    <span class="notification-message">
+      {{ notice.message }}
+    </span>
+
+    <button
+      type="button"
+      class="notification-close"
+      aria-label="Close notification"
+      (click)="closeNotification()">
+      &times;
+    </button>
+
+  </div>
+}

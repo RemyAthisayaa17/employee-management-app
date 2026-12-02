@@ -1,0 +1,58 @@
+
+
+<div class="login-container">
+  <div class="login-card">
+
+    <h2>Employee Login</h2>
+    <p>Please enter your credentials to continue.</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+      <!-- Username -->
+      <div class="form-group">
+        <label for="userName">Username</label>
+
+        <input
+          type="text"
+          id="userName"
+          formControlName="userName"
+          placeholder="Enter your username"
+        />
+
+        @if (loginForm.get('userName')?.touched &&
+             loginForm.get('userName')?.hasError('required')) {
+          <p class="error">Username is required.</p>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+
+        @if (loginForm.get('password')?.touched &&
+             loginForm.get('password')?.hasError('required')) {
+          <p class="error">Password is required.</p>
+        }
+      </div>
+
+      <!-- API Error Message -->
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+
+      <!-- Login Button -->
+      <button type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+  </div>
+</div>
