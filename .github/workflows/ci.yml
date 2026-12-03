@@ -34,6 +34,25 @@ jobs:
       - name: Build Angular application
         run: npm run build
 
+      - name: Build Docker image
+        run: docker build -t employee-management:ci .
+
+      - name: Run Docker container smoke test
+        run: |
+          docker run -d --rm --name employee-management-smoke -p 8080:80 employee-management:ci
+
+          for attempt in {1..10}; do
+            if curl -fsS http://localhost:8080/ > /dev/null; then
+              echo "Docker container is serving the Angular application successfully!"
+              docker stop employee-management-smoke
+              exit 0
+            fi
+            sleep 2
+          done
+
+          docker logs employee-management-smoke
+          exit 1
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
